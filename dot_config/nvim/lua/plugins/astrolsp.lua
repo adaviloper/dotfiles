@@ -40,6 +40,7 @@ return {
 			-- "pyright",
 			"codeterraform",
 			"laravel_lsp",
+			"phpantom_lsp",
 		},
 		-- customize language server configuration passed to `vim.lsp.config`
 		-- client specific configuration can also go in `lsp/` in your configuration root (see `:h lsp-config`)
@@ -107,15 +108,6 @@ return {
           end
         end,
   		},
-			phpactor = {
-				init_options = {
-					["language_server_phpstan.enabled"] = false,
-					["language_server_php_cs_fixer.enabled"] = false,
-					["code_transform.template_paths"] = {
-						"~/.config/phpactor/templates/",
-					},
-				},
-			},
 			tailwindcss = {
 				filetypes = { "html", "css", "scss", "postcss", "tsx", "jsx", "js", "ts", "vue" },
 			},
@@ -155,6 +147,7 @@ return {
 			-- the key is the server that is being setup with `vim.lsp.config`
 			-- rust_analyzer = false, -- setting a handler to false will disable the set up of that language server
 			tsgo = false,
+			phpactor = false,
 		},
 		-- Configure buffer local auto commands to add when attaching a language server
 		autocmds = {

@@ -3,9 +3,9 @@ return {
 		"ccaglak/phptools.nvim",
 		enabled = true,
 	},
-	{
-		"phpactor/phpactor",
-	},
+	-- {
+	-- 	"phpactor/phpactor",
+	-- },
 	{
 		"adaviloper/php-dev-tools.nvim",
 		-- dir = '~/Code/php-dev-tools.nvim',

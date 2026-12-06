@@ -15,7 +15,7 @@ return {
         "gopls",
         "json-lsp",
         "lua-language-server",
-        "phpactor",
+        "phpantom_lsp",
 
         -- install formatters
         "shfmt",

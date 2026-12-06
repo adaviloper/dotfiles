@@ -34,6 +34,63 @@ local function auto_select_template()
   })
 end
 
+-- Apply every `source.organizeImports` action for the whole buffer, one at a time.
+-- Some servers (e.g. phpantom) only offer these when the range covers the imports, and
+-- split the work into several actions ("Remove all unused imports", "Sort use statements")
+-- whose edits are computed against the same text, so re-request after each one.
+local function organize_imports()
+  local bufnr = vim.api.nvim_get_current_buf()
+  local applied = {}
+
+  for _ = 1, 5 do
+    local last = vim.api.nvim_buf_line_count(bufnr) - 1
+    local params = {
+      textDocument = vim.lsp.util.make_text_document_params(bufnr),
+      range = {
+        start = { line = 0, character = 0 },
+        ["end"] = { line = last, character = #vim.api.nvim_buf_get_lines(bufnr, last, last + 1, false)[1] },
+      },
+      context = { only = { "source.organizeImports" }, diagnostics = {} },
+    }
+
+    local pending
+    for client_id, response in pairs(vim.lsp.buf_request_sync(bufnr, "textDocument/codeAction", params, 2000) or {}) do
+      for _, action in ipairs(response.result or {}) do
+        if not applied[action.title] then
+          pending = { client = vim.lsp.get_client_by_id(client_id), action = action }
+          break
+        end
+      end
+      if pending then break end
+    end
+
+    if not pending then break end
+
+    local client, action = pending.client, pending.action
+    applied[action.title] = true
+
+    if type(action.command) == "string" then
+      -- A bare Command, not a CodeAction
+      client:exec_cmd(action, { bufnr = bufnr })
+    else
+      if not action.edit and client:supports_method("codeAction/resolve") then
+        local resolved = client:request_sync("codeAction/resolve", action, 2000, bufnr)
+        action = resolved and resolved.result or action
+      end
+      if action.edit then
+        vim.lsp.util.apply_workspace_edit(action.edit, client.offset_encoding)
+      end
+      if action.command then
+        client:exec_cmd(action.command, { bufnr = bufnr })
+      end
+    end
+  end
+
+  if vim.tbl_isempty(applied) then
+    vim.notify("No organize imports actions available", vim.log.levels.INFO)
+  end
+end
+
 return {
   n = {
     gl = { function() vim.diagnostic.open_float() end, desc = "Hover diagnostics" },
@@ -85,15 +142,7 @@ return {
 
     ["<Leader>lo"] = {
       function ()
-        vim.lsp.buf.code_action({
-          filter = function (ca)
-            if ca.command ~= nil then
-              return ca.command.title == 'Remove unused imports'
-            end
-            return false
-          end,
-          apply = true
-        })
+        organize_imports()
       end,
       desc = 'Optimize imports',
     },

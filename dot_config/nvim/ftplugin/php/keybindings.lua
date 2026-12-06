@@ -49,10 +49,13 @@ astrocore.set_mappings({
     ['<Leader>flc'] = { "<cmd>Laravel commands<cr>", desc = "Laravel commands" },
     ['<Leader>flm'] = { "<cmd>Laravel make<cr>", desc = "Laravel routes" },
 
-    -- Phpactor.nvim
-    ['<LocalLeader>p'] = { name = "Phpactor.nvim mappings" },
-    ['<LocalLeader>pc'] = { '<cmd>PhpactorContextMenu<cr>', desc = "Context Menu" },
-    ['<LocalLeader>pt'] = { '<cmd>PhpactorTransform<cr>', desc = "Transform file" },
+    -- PHPantom (LSP code actions)
+    ['<LocalLeader>p'] = { name = "PHPantom" },
+    ['<LocalLeader>pc'] = { function() vim.lsp.buf.code_action() end, desc = "Code actions" },
+    ['<LocalLeader>pt'] = {
+      function() vim.lsp.buf.code_action({ context = { only = { "source" } } }) end,
+      desc = "Source actions (imports)",
+    },
 
   },
   v = {
