@@ -16,8 +16,9 @@ keybind = super+v=paste_from_clipboard
 keybind = super+x=text:\x00x
 keybind = super+z=text:\x00z
 
+keybind = super+semicolon=text:\x00\x3a
 keybind = super+period=text:\x00.
-keybind = super+semicolon=text:\x00:
+keybind = super+comma=text:\x00\x3b
 
 keybind = super+up=text:\x00\x1b[A
 keybind = super+down=text:\x00\x1b[B
