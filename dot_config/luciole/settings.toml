@@ -1,0 +1,9 @@
+schema_version = 1
+
+[browser]
+drop_action = "move"
+expandable_folders = true
+show_created_column = true
+show_permissions_column = true
+switch_to_new_tab = false
+use_ssd = false
