@@ -124,6 +124,26 @@ return {
 					return require("lspconfig.util").root_pattern("package.json", "tsconfig.json", ".git")(...)
 				end,
 			},
+			-- vue_ls (v3+) forwards TypeScript requests to vtsls, which needs the Vue tsserver plugin
+			-- and must attach to vue buffers too
+			vtsls = {
+				filetypes = { "typescript", "javascript", "javascriptreact", "typescriptreact", "vue" },
+				settings = {
+					vtsls = {
+						tsserver = {
+							globalPlugins = {
+								{
+									name = "@vue/typescript-plugin",
+									location = vim.fn.stdpath("data")
+										.. "/mason/packages/vue-language-server/node_modules/@vue/language-server",
+									languages = { "vue" },
+									configNamespace = "typescript",
+								},
+							},
+						},
+					},
+				},
+			},
 			-- tsgo = {
 			--   cmd = { "tsgo", "--lsp", "--stdio" },
 			--   filetypes = {

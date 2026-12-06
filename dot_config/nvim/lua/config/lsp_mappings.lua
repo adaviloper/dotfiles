@@ -149,35 +149,32 @@ return {
 
     ["<Leader>db"] = { function () require('dap').toggle_breakpoint() end, desc = "Toggle Breakpoint" },
 
-    ["<Leader>l<C-s>"] = { function () require('snacks').picker.lsp_workspace_symbols() end, desc = "Toggle Breakpoint" },
-
     ["<Leader>lS"] = {
       function()
-        require("snacks").picker.lsp_symbols()
+        require('snacks').picker.lsp_workspace_symbols()
       end,
-      desc = "Show all symbols"
+      desc = "Show workspace symbols"
     },
 
     ["<Leader>ls"] = {
       function()
+        -- phpantom doesn't report local variables; aerial's treesitter outline does
+        -- (see queries/php/aerial.scm), so show that in a Snacks picker instead
+        if vim.bo.filetype == "php" then
+          require("aerial").snacks_picker()
+          return
+        end
+
         require("snacks").picker.lsp_symbols({
           filter = {
-            default = {
-              "Constructor",
-              -- "Function",
-              "Method"
-            },
-
-            -- Include all filetypes to show functions
-            ["*"] = {
-              "Constructor",
-              -- "Function",
-              "Method",
-            }
+            default = vim.list_extend(
+              vim.deepcopy(require("snacks.picker.config.sources").lsp_symbols.filter.default),
+              { "Variable" }
+            ),
           }
         })
       end,
-      desc = "Show function symbols only"
+      desc = "Show document symbols"
     },
   },
 }
