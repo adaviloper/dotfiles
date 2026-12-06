@@ -4,13 +4,13 @@
 -- Set programs that you use
 --
 --- @type App
-browser         = { class = "zen-browser",                 cmd = "zen" }
+browser         = { class = "zen",                         cmd = "zen" }
 
 --- @type App
 terminal        = { class = "com.mitchellh.ghostty",       cmd = "ghostty" }
 
 --- @type App
-fileManager     = { class = "thunar",             cmd = "thunar" }
+fileManager     = { class = "thunar",                      cmd = "thunar" }
 
 --- @type App
 swiftpoint      = { class = "Swiftpoint X1 Control Panel", cmd = "bash -c 'cd ~/.local/opt/swiftpoint-x1 && \"./Swiftpoint X1 Control Panel\"'" }
@@ -19,9 +19,10 @@ swiftpoint      = { class = "Swiftpoint X1 Control Panel", cmd = "bash -c 'cd ~/
 chat            = { class = "vesktop",                     cmd = "vesktop --wayland" }
 
 --- @type App
-menu            = { class = nil,                           cmd = [[rofi -show combi -modi combi,drun,calc -combi-modi drun,calc -combi-hide-mode-prefix -calc-command "echo -n '{result}' | wl-copy"]] }
+-- menu            = { class = nil,                           cmd = [[rofi -show combi -modi combi,drun,calc -combi-modi drun,calc -combi-hide-mode-prefix -calc-command "echo -n '{result}' | wl-copy"]] }
 
--- menu            = { class = nil,                           cmd = "noctalia msg panel-toggle launcher" }
+menu            = { class = nil,                           cmd = "noctalia msg panel-toggle launcher" }
+
 --- @type App
 passwordManager = { class = "Proton Pass",                 cmd = "proton-pass" }
 
