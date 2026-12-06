@@ -16,7 +16,7 @@ local function focus_or_open(app)
 end
 
 local peek_state = {}
-local PEEK_Y = math.floor(mon_h * 7 / 8)
+local PEEK_Y = math.floor(mon_h * 15 / 16)
 
 local function peek_show()
   local all = hl.get_windows()
@@ -49,14 +49,14 @@ hl.bind(mainMod .. " + SPACE", function()
   hl.exec_cmd(menu.cmd)
 end)
 
--- hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd(shellPrefix .. " window-switcher"))
-hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("window-switcher"))
+hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd(shellPrefix .. " window-switcher"))
+-- hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("window-switcher"))
 hl.bind(mainMod .. " + GRAVE", hl.dsp.exec_cmd(shellPrefix .. " window-switcher"))
 hl.bind(mainMod .. " + SHIFT + COMMA", hl.dsp.exec_cmd(shellPrefix .. " settings-toggle"))
 hl.bind(hyper .. " + S", hl.dsp.exec_cmd(shellPrefix .. " panel-toggle session"))
 hl.bind(hyper .. " + D", hl.dsp.exec_cmd(shellPrefix .. " desktop-widgets-toggle-edit"))
 hl.bind(hyper .. " + C", hl.dsp.exec_cmd(shellPrefix .. " panel-toggle clipboard"))
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("cliphist store"))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("sh -c 'wl-paste --primary --no-newline | wl-copy'"))
 hl.bind("SUPER + SHIFT + CONTROL + 4", hl.dsp.exec_cmd('wayfreeze & FREEZE_PID=$!; sleep 0.2; SELECTION=$(slurp); kill $FREEZE_PID; grim -g "$SELECTION" - | satty -f -'))
 hl.bind("SUPER + SHIFT + CONTROL + 5", hl.dsp.exec_cmd(shellPrefix .. ' plugin noctalia/screen_recorder:service all toggle'))
 
