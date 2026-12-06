@@ -38,6 +38,7 @@ return {
 		-- enable servers that you already have installed without mason
 		servers = {
 			-- "pyright",
+			"codeterraform",
 			"laravel_lsp",
 		},
 		-- customize language server configuration passed to `vim.lsp.config`
@@ -88,6 +89,11 @@ return {
 						usePlaceholders = true,
 					},
 				},
+			},
+			codeterraform = {
+				cmd = { "node", vim.fn.expand("~/.local/share/io.codeterraform.game/external-ide/server/server.cjs"), "--stdio" },
+				filetypes = { "python" },
+				root_markers = { "codeterraform-workspace.json" },
 			},
   		laravel_lsp = {
         cmd = { "laravel-lsp" },
