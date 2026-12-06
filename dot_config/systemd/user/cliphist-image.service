@@ -1,0 +1,9 @@
+[Unit]
+Description=cliphist image clipboard watcher
+
+[Service]
+Environment=WAYLAND_DISPLAY=wayland-1
+ExecStartPre=/bin/bash -c 'until [ -S "${XDG_RUNTIME_DIR}/wayland-1" ]; do sleep 0.5; done'
+ExecStart=/usr/bin/wl-paste --type image --watch /usr/bin/cliphist store
+Restart=always
+RestartSec=2
