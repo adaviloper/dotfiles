@@ -15,6 +15,7 @@ keybind = super+u=text:\x00u
 keybind = super+v=paste_from_clipboard
 keybind = super+x=text:\x00x
 keybind = super+z=text:\x00z
+keybind = super+f8=text:\x00[
 
 keybind = super+semicolon=text:\x00\x3a
 keybind = super+period=text:\x00.
