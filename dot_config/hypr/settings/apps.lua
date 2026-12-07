@@ -16,7 +16,7 @@ fileManager     = { class = "thunar",                      cmd = "thunar" }
 swiftpoint      = { class = "Swiftpoint X1 Control Panel", cmd = "bash -c 'cd ~/.local/opt/swiftpoint-x1 && \"./Swiftpoint X1 Control Panel\"'" }
 
 --- @type App
-chat            = { class = "vesktop",                     cmd = "vesktop --wayland" }
+chat            = { class = "vesktop",                     cmd = "vesktop" }
 
 --- @type App
 -- menu            = { class = nil,                           cmd = [[rofi -show combi -modi combi,drun,calc -combi-modi drun,calc -combi-hide-mode-prefix -calc-command "echo -n '{result}' | wl-copy"]] }
