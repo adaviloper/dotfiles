@@ -95,4 +95,6 @@ require('settings.keybindings.keybindings')
 
 require('settings.window_rules')
 
+require('settings.monitor_restore')
+
 require('settings.layer_rules')
