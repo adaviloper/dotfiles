@@ -1,6 +1,7 @@
 # tuxedo config
 theme = Terminal
 density = compact
+notes_dir = "~/Code/tasks/notes/"
 sort = priority
 show_left = true
 show_right = true
